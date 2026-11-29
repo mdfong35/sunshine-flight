@@ -1,4 +1,4 @@
-**Sunshine-flight Group Project Task 1**  
+**Sunshine-flight Group Project**  
 Aastha Prakash, Micayla Fong, Anugrha Tamang
 
 
