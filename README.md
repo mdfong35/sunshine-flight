@@ -141,10 +141,15 @@ Per Airport
 
 
 **Run order**
+| Order | Notebook Name |
+|---|---|
+| **1** | 01_create_rdds |
+| **2** | 02_eda |
+| **3** | 03_viz_heatmaps_map |
+| **4** | 04_viz_delay_histogram |
 
 
 **Efficiency techniques**
-
 
 
 
