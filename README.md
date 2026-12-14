@@ -150,6 +150,20 @@ Per Airport
 
 
 **Efficiency techniques**
+| Notebook | Cell(s) | What changed | Why efficiency improves |
+|---|---|---|---|
+| 01_create_rdds | 4, 6 | Kept only the columns needed for later analysis when creating the RDDs | Each shuffled record is smaller, and all later processing and visualization only handles necessary data |
+| 02_eda | 4 | Used `.cache()` on the RDD | Later uses read the in-memory RDD instead of rereading from GCS and splitting again |
+| 03_viz_heatmaps_map | 3 | Used `reduceByKey` instead of `groupByKey` | Counts are combined within each partition before the shuffle |
+| 03_viz_heatmaps_map | 3 | Kept only the 4 needed values per record before aggregating | Records are minimized before shuffling |
+| 03_viz_heatmaps_map | 3 | Used `cache()` on `airport_month` and `stats` | Both feed the heatmap and map cells, so they are computed only once |
+| 03_viz_heatmaps_map | 5 | Filtered to the top 20 airports before `collect()` | Fewer records reach the driver |
+| 03_viz_heatmaps_map | 5 | Drew both heatmaps from the same cached `stats` | Data is aggregated and collected only once |
+| 03_viz_heatmaps_map | 7 | Broadcast the airport coordinates instead of joining | Avoids a join shuffle |
+| 03_viz_heatmaps_map | 7 | Used `reduceByKey()` to aggregate to one row per key before `collect()` | Far less data reaches the driver |
+| 04_viz_delay_histogram | 2 | Kept only the sunshine score and departure delay per record, and filtered delays to -30 to 120 minutes | Fewer, smaller records enter the shuffle |
+| 04_viz_delay_histogram | 4 | Used `reduceByKey` to count flights per (sunshine group, 5-minute delay bin) | Counts are combined within each partition before the shuffle |
+| 04_viz_delay_histogram | 4 | Called `collect()` only on the aggregated bin counts | Only a handful of rows reach the driver instead of every flight |
 
 
 
