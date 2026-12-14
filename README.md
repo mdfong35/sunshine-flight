@@ -138,6 +138,34 @@ Per Airport
   - **filter** to examine flights with higher proportion of weather-delayed delay
   - Compare this across all the airports with different sunshine scores
 
+
+
+**Run order**
+
+
+**Efficiency techniques**
+
+
+
+
+
+
+
+**Cluster Specification**
+| Item | Specification |
+|---|---|
+| **Databricks Runtime** | 18 LTS (Scala 2.13, Spark 4.1.0) |
+| **Number of workers** | 0 (single-node cluster; the driver runs all tasks locally) |
+| **Driver type** | n2-standard-4 (16 GB memory, 4 cores) |
+| **Worker type** | None (single node) |
+| **Spark configs changed** | None (cluster uses Databricks defaults) |
+
+**Setup**
+- Install packages from `requirements.txt` as cluster libraries.
+- GCP credentials are set as environment variables on the cluster
+  (the credentials notebook is not in this repo).
+
+
 **Responsibilities and Weekly Plan:**
 
 **Roles & data ownership (each member):**
