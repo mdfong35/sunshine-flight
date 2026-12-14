@@ -148,6 +148,10 @@ Per Airport
 | **Worker type** | None (single node) |
 | **Spark configs changed** | None (cluster uses Databricks defaults) |
 
+**Setup**
+- Install packages from `requirements.txt` as cluster libraries.
+- GCP credentials are set as environment variables on the cluster
+  (the credentials notebook is not in this repo).
 
 
 **Responsibilities and Weekly Plan:**
